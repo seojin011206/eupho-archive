@@ -149,6 +149,7 @@ window.CHAPTER_CONTENT = {
 
 ### 켄자키 리리카
 **오보에**
+![켄자키 리리카](assets/characters/rikka-thumb.webp)
 [리즈와 파랑새에서의 리리카 이야기를 적어 주세요.]
 
 ### 카사키 노조미
