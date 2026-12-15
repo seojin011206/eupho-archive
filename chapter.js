@@ -102,8 +102,31 @@ if (!chapter) {
     return sections;
   }
 
+  // 등장인물: "### 이름" 하나가 카드 하나. 카드 안의 **굵은 줄** = 악기, ![이름](사진) = 사진, 나머지 = 소개
+  function renderCast(lines) {
+    const people = [];
+    let person = null;
+    for (const raw of lines) {
+      const line = raw.trimEnd();
+      const head = /^\s*#{3}\s+(.+)$/.exec(line);
+      if (head) { person = { name: head[1], role: "", img: "", body: [] }; people.push(person); continue; }
+      if (!person) continue;
+      const img = /^\s*!\[([^\]]*)\]\(([^)]+)\)\s*$/.exec(line);
+      const role = /^\s*\*\*(.+)\*\*\s*$/.exec(line);
+      if (img) person.img = img[2];
+      else if (role && !person.role) person.role = role[1];
+      else person.body.push(line);
+    }
+    if (!people.length) return renderMarkdown(lines);
+    return `<div class="cast-grid">${people.map(p => `<article class="cast-card">
+      <div class="cast-photo">${p.img ? `<img src="${escapeHtml(p.img)}" alt="${escapeHtml(p.name)}" loading="lazy">` : ""}</div>
+      <div class="cast-text"><h3${isDraft(p.name) ? ' class="draft"' : ""}>${inlineMarkdown(p.name)}</h3>
+      ${p.role ? `<p class="cast-role${isDraft(p.role) ? " draft" : ""}">${inlineMarkdown(p.role)}</p>` : ""}
+      ${p.body.some(l => l.trim()) ? renderMarkdown(p.body) : ""}</div></article>`).join("")}</div>`;
+  }
+
   function showSections(sections) {
-    for (const [name, id] of Object.entries(sectionIds)) $(id).innerHTML = renderMarkdown(sections[name]);
+    for (const [name, id] of Object.entries(sectionIds)) $(id).innerHTML = name === "characters" ? renderCast(sections[name]) : renderMarkdown(sections[name]);
   }
 
   const text = (window.CHAPTER_CONTENT || {})[chapter.id] || "";
