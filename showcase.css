@@ -361,4 +361,5 @@ img{display:block;max-width:100%}
 .showcase[data-view="opening"] .timeline,.showcase[data-view="cover"] .timeline,.showcase[data-view="detail"] .timeline,.showcase[data-view="reader"] .timeline{opacity:0;pointer-events:none}
 @media(max-width:700px){.timeline{left:9%;right:9%;bottom:12%}.timeline-label{font-size:11px}}
 @media (prefers-reduced-motion:reduce){.showcase{transition:none}.timeline-fill{transition:none}}
-#time-year{display:none}
+#time-text{display:none}
+.timeline-label span:first-child{color:#d9dcd8;font-size:12px;letter-spacing:.14em}
