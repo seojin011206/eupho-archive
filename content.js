@@ -30,6 +30,11 @@ window.CHAPTER_CONTENT = {
 ![타나카 아스카](assets/characters/asuka-thumb.webp)
 [1기에서의 아스카 이야기를 적어 주세요.]
 
+### 나카가와 나츠키
+**유포니엄**
+![나카가와 나츠키](assets/characters/natsuki-tv-thumb.webp)
+[1기에서의 나츠키 이야기를 적어 주세요.]
+
 ### 코사카 레이나
 **트럼펫**
 ![코사카 레이나](assets/characters/reina-thumb.webp)
@@ -39,6 +44,11 @@ window.CHAPTER_CONTENT = {
 **트럼펫**
 ![나카세코 카오리](assets/characters/kaori-thumb.webp)
 [1기에서의 카오리 이야기를 적어 주세요.]
+
+### 요시카와 유코
+**트럼펫**
+![요시카와 유코](assets/characters/yuko-tv-thumb.webp)
+[1기에서의 유코 이야기를 적어 주세요.]
 
 ### 카토 하즈키
 **튜바**
@@ -81,6 +91,11 @@ window.CHAPTER_CONTENT = {
 ![타나카 아스카](assets/characters/asuka-thumb.webp)
 [2기에서의 아스카 이야기를 적어 주세요.]
 
+### 나카가와 나츠키
+**유포니엄**
+![나카가와 나츠키](assets/characters/natsuki-tv-thumb.webp)
+[2기에서의 나츠키 이야기를 적어 주세요.]
+
 ### 코사카 레이나
 **트럼펫**
 ![코사카 레이나](assets/characters/reina-thumb.webp)
@@ -90,6 +105,21 @@ window.CHAPTER_CONTENT = {
 **트럼펫**
 ![나카세코 카오리](assets/characters/kaori-thumb.webp)
 [2기에서의 카오리 이야기를 적어 주세요.]
+
+### 요시카와 유코
+**트럼펫**
+![요시카와 유코](assets/characters/yuko-tv-thumb.webp)
+[2기에서의 유코 이야기를 적어 주세요.]
+
+### 요로이즈카 미조레
+**오보에**
+![요로이즈카 미조레](assets/characters/mizore-tv-thumb.webp)
+[2기에서의 미조레 이야기를 적어 주세요.]
+
+### 카사키 노조미
+**플루트**
+![카사키 노조미](assets/characters/nozomi-tv-thumb.webp)
+[2기에서의 노조미 이야기를 적어 주세요.]
 
 ### 카토 하즈키
 **튜바**
@@ -193,10 +223,30 @@ window.CHAPTER_CONTENT = {
 ![오마에 쿠미코](assets/characters/kumiko-thumb.webp)
 [맹세의 피날레에서의 쿠미코 이야기를 적어 주세요.]
 
+### 나카가와 나츠키
+**유포니엄**
+![나카가와 나츠키](assets/characters/natsuki-tv-thumb.webp)
+[맹세의 피날레에서의 나츠키 이야기를 적어 주세요.]
+
 ### 코사카 레이나
 **트럼펫**
 ![코사카 레이나](assets/characters/reina-thumb.webp)
 [맹세의 피날레에서의 레이나 이야기를 적어 주세요.]
+
+### 요시카와 유코
+**트럼펫**
+![요시카와 유코](assets/characters/yuko-tv-thumb.webp)
+[맹세의 피날레에서의 유코 이야기를 적어 주세요.]
+
+### 요로이즈카 미조레
+**오보에**
+![요로이즈카 미조레](assets/characters/mizore-tv-thumb.webp)
+[맹세의 피날레에서의 미조레 이야기를 적어 주세요.]
+
+### 카사키 노조미
+**플루트**
+![카사키 노조미](assets/characters/nozomi-tv-thumb.webp)
+[맹세의 피날레에서의 노조미 이야기를 적어 주세요.]
 
 ### 카토 하즈키
 **튜바**
