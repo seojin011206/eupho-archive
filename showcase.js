@@ -182,11 +182,79 @@ function startVideo(container) {
   }).catch(() => { /* The iframe's autoplay URL remains available. */ });
 }
 
+/* ---------- motion: 책등 → 표지 → 패널로 이어지는 전환 ---------- */
+const EASE = "cubic-bezier(.22,1,.36,1)";
+let caseFlight = null;
+
+function discRectFor(index) {
+  const disc = stack.querySelector(`.disc[data-index="${index}"]`);
+  const visible = disc && !disc.classList.contains("is-offstage");
+  const source = visible ? disc : stack.querySelector(".disc.is-current");
+  return source ? source.getBoundingClientRect() : null;
+}
+
+function flyCaseFromSpine(from) {
+  const box = document.querySelector(".reveal-case");
+  if (reducedMotion || !from || !box.animate) return;
+  box.style.animation = "none";
+  box.style.transform = "translateY(0) rotateY(-8deg) scale(1)";
+  box.style.opacity = "1";
+  const to = box.getBoundingClientRect();
+  box.style.transform = "";
+  box.style.opacity = "";
+  if (!to.width || !to.height) { box.style.animation = ""; return; }
+  const dx = (from.left + from.width / 2) - (to.left + to.width / 2);
+  const dy = (from.top + from.height / 2) - (to.top + to.height / 2);
+  const sx = from.width / to.width;
+  const sy = Math.max(from.height / to.height, .06);
+  caseFlight = box.animate([
+    { transform: `translate(${dx}px, ${dy}px) rotateX(62deg) scale(${sx}, ${sy})`, opacity: .9, offset: 0 },
+    { transform: `translate(${dx * .3}px, ${dy * .3 - 24}px) rotateX(14deg) rotateY(-16deg) scale(${(sx + 1) / 2})`, opacity: 1, offset: .5 },
+    { transform: "translateY(0) rotateY(-8deg) scale(1)", opacity: 1 }
+  ], { duration: 640, easing: EASE, fill: "forwards" });
+}
+
+function settleCase() {
+  const box = document.querySelector(".reveal-case");
+  if (caseFlight) { caseFlight.cancel(); caseFlight = null; }
+  box.style.animation = "";
+}
+
+function flyCoverIntoPanel(fromImg) {
+  const target = $("detail-cover");
+  if (reducedMotion || !fromImg || !fromImg.getBoundingClientRect().width) return;
+  const from = fromImg.getBoundingClientRect();
+  const ghost = document.createElement("img");
+  ghost.src = fromImg.currentSrc || fromImg.src;
+  ghost.alt = "";
+  ghost.className = "cover-ghost";
+  Object.assign(ghost.style, { left: from.left + "px", top: from.top + "px", width: from.width + "px", height: from.height + "px" });
+  document.body.append(ghost);
+  target.style.opacity = "0";
+  const start = performance.now(), duration = 620;
+  const ease = t => 1 - Math.pow(1 - t, 4);
+  function frame(now) {
+    const t = Math.min(1, (now - start) / duration), e = ease(t);
+    const to = target.getBoundingClientRect();
+    ghost.style.left = from.left + (to.left - from.left) * e + "px";
+    ghost.style.top = from.top + (to.top - from.top) * e + "px";
+    ghost.style.width = from.width + (to.width - from.width) * e + "px";
+    ghost.style.height = from.height + (to.height - from.height) * e + "px";
+    ghost.style.objectPosition = `50% ${50 - 11 * e}%`;
+    if (t < 1 && stage.dataset.view === "detail") requestAnimationFrame(frame);
+    else { target.style.opacity = ""; ghost.remove(); }
+  }
+  requestAnimationFrame(frame);
+}
+
 function openCoverDetail() {
   if (stage.dataset.view !== "cover") return;
   stopVideo();
+  const coverImg = $("reveal-image");
+  settleCase();
   $("detail-video").innerHTML = videoFrame(chapters[selected]);
   stage.dataset.view = "detail";
+  flyCoverIntoPanel(coverImg);
   $("reveal-scene").setAttribute("aria-hidden", "true");
   $("detail-scene").setAttribute("aria-hidden", "false");
   requestAnimationFrame(() => startVideo("detail-video"));
@@ -202,6 +270,7 @@ function openChapter(index, expandImmediately = false) {
   $("detail-video").innerHTML = "";
   $("reader-scene").setAttribute("aria-hidden", "true");
   $("reader-scroll").innerHTML = "";
+  const spineRect = expandImmediately ? null : discRectFor(index);
   selected = index;
   setActive(index);
   const chapter = chapters[index];
@@ -215,7 +284,9 @@ function openChapter(index, expandImmediately = false) {
     return;
   }
   status.textContent = `${chapter.koreanTitle} 표지 열리는 중`;
+  flyCaseFromSpine(spineRect);
   revealTimer = setTimeout(() => {
+    settleCase();
     stage.dataset.view = "cover";
     $("reveal-activate").focus();
     status.textContent = `${chapter.koreanTitle} 표지가 열렸습니다. 다시 누르면 상세 내용이 펼쳐집니다`;
@@ -225,6 +296,7 @@ function openChapter(index, expandImmediately = false) {
 
 function closeDetail() {
   if (revealTimer) clearTimeout(revealTimer);
+  settleCase();
   stopVideo();
   $("detail-video").innerHTML = "";
   stage.dataset.view = "stack";
@@ -300,7 +372,6 @@ $("previous-button").addEventListener("click", () => navigate(-1));
 $("next-button").addEventListener("click", () => navigate(1));
 $("reveal-activate").addEventListener("click", openCoverDetail);
 $("about-button").addEventListener("click", () => openReader("series"));
-$("overview-button").addEventListener("click", () => openReader("series"));
 $("rail-overview").addEventListener("click", () => openReader("series"));
 $("chapter-tabs").addEventListener("click", event => {
   const tab = event.target.closest(".chapter-tab");

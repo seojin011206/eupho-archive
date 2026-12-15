@@ -330,3 +330,13 @@ img{display:block;max-width:100%}
 .detail-read-label{display:flex;justify-content:space-between;align-items:center;font-size:15px;font-weight:800;letter-spacing:-.01em}
 .detail-read:hover{background:#111;color:#fff}
 .detail-read:hover .detail-logo{filter:drop-shadow(0 0 1px #fff)}
+
+/* motion */
+.cover-ghost{position:fixed;z-index:60;object-fit:cover;object-position:50% 50%;pointer-events:none;box-shadow:0 18px 40px #0006}
+.showcase[data-view="detail"] #detail-cover{view-transition-name:eupho-cover}
+@view-transition{navigation:auto}
+::view-transition-group(eupho-cover){animation-duration:.6s;animation-timing-function:cubic-bezier(.22,1,.36,1)}
+::view-transition-old(root),::view-transition-new(root){animation-duration:.4s}
+@media (prefers-reduced-motion:reduce){@view-transition{navigation:none}}
+.reveal-instruction{transition:opacity .35s ease}
+.showcase[data-view="opening"] .reveal-instruction{opacity:0}

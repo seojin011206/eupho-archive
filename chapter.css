@@ -150,3 +150,13 @@ body[data-mode="read"] .save-note{display:none}
 .video-caption a{color:#555}
 .piece-note{margin-top:18px}
 @media(max-width:760px){.piece-head{flex-direction:column}.piece-title{font-size:21px}}
+
+/* motion: 쇼케이스의 표지가 이 페이지 표지로 이어짐 */
+@view-transition{navigation:auto}
+#chapter-cover{view-transition-name:eupho-cover}
+::view-transition-group(eupho-cover){animation-duration:.6s;animation-timing-function:cubic-bezier(.22,1,.36,1)}
+::view-transition-old(root),::view-transition-new(root){animation-duration:.4s}
+.article-grid,.hero-copy{animation:page-in .6s cubic-bezier(.22,1,.36,1) both}
+.article-grid{animation-delay:.08s}
+@keyframes page-in{from{opacity:0;transform:translateY(10px)}}
+@media (prefers-reduced-motion:reduce){@view-transition{navigation:none}.article-grid,.hero-copy{animation:none}}

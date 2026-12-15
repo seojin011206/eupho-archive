@@ -8,7 +8,7 @@
   <title>챕터 기록 | 響け！ユーフォニアム</title>
   <meta name="claude:search" content="울려라! 유포니엄 팬 아카이브의 챕터 읽기 페이지. 흰 배경에 표지와 로고를 두고, 챕터별 이야기와 감상, 등장인물, 과제곡과 자유곡을 읽는다. 팬이 쓴 감상 기록, field notes.">
   <link rel="icon" type="image/png" href="assets/eupho-favicon.png">
-  <script>document.write('<link rel="stylesheet" href="chapter.css?t=' + Date.now() + '">');</script>
+  <script>document.write('<link rel="stylesheet" href="chapter.css?t=' + Date.now() + '">');document.write('<script src="chapters.js?t=' + Date.now() + '"><\/script>');</script>
 </head>
 <body>
   <a class="skip-link" href="#article-content">본문으로 건너뛰기</a>
@@ -74,8 +74,16 @@
   </div>
   <noscript>챕터 글을 보려면 JavaScript를 켜 주세요.</noscript>
   <script>
+  /* 첫 화면부터 표지를 그려 두어야 페이지 전환 때 표지가 이어져 보여요 */
   (function () {
-    var t = Date.now(), list = ["chapters.js","content.js","music.js","chapter.js"];
+    var data = window.SHOWCASE_DATA, id = location.hash.slice(1), img = document.getElementById("chapter-cover");
+    var ch = data && data.chapters.filter(function (c) { return c.id === id; })[0];
+    if (ch && img) { img.src = ch.cover; img.alt = ch.koreanTitle + " 공식 이미지"; }
+  })();
+  </script>
+  <script>
+  (function () {
+    var t = Date.now(), list = ["content.js","music.js","chapter.js"];
     (function next(i) {
       if (i >= list.length) return;
       var s = document.createElement("script");
