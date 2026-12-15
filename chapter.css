@@ -127,3 +127,4 @@ body[data-mode="read"] .save-note{display:none}
 .cast-role{margin:0 0 8px!important;color:#1656a2;font-size:13px;font-weight:700}
 .cast-text p{font-size:15px;line-height:1.7;margin:0 0 .6em}
 @media(max-width:760px){.cast-card{grid-template-columns:84px minmax(0,1fr)}.cast-photo{height:112px}}
+.cast-photo:empty::after{content:"사진 준비 중";color:#b0b0ab;font-size:11px}
