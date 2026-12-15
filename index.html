@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080b0e">
+  <meta name="description" content="울려라! 유포니엄 시리즈의 여덟 장면을 블루레이 케이스로 펼쳐 보는 비공식 팬 아카이브">
+  <title>響け！ユーフォニアム | BLU-RAY ARCHIVE</title>
+  <meta name="claude:search" content="울려라! 유포니엄 시리즈 블루레이 8장을 모은 비공식 팬 아카이브. 밤하늘 무대에 쌓인 블루레이 케이스를 골라 펼치면 표지, 로고, 공식 예고편 링크가 나오고, 챕터마다 흰 배경 읽기 페이지로 이어진다. Hibike! Euphonium fan page, Blu-ray showcase.">
+  <link rel="icon" type="image/png" href="assets/eupho-favicon.png">
+  <link rel="stylesheet" href="showcase.css">
+  <script src="chapters.js" defer></script>
+  <script src="showcase.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#showcase">쇼케이스로 건너뛰기</a>
+  <div class="site-frame">
+    <main class="showcase" id="showcase" data-view="stack" aria-label="울려라! 유포니엄 블루레이 아카이브">
+      <div class="star-field" id="star-field" aria-hidden="true"></div>
+      <header class="showcase-header">
+        <button class="wordmark" id="about-button" type="button" aria-label="시리즈 소개 열기"><span class="wordmark-star" aria-hidden="true">✳</span><span>響け！ユーフォニアム<small>BLU-RAY ARCHIVE / 08 CHAPTERS</small></span></button>
+        <span class="header-right">A FAN CURATED COLLECTION <span aria-hidden="true">✦</span></span>
+      </header>
+
+      <div class="stage-backdrop" aria-hidden="true"></div>
+      <div class="stage-window" aria-hidden="true"></div>
+
+      <div class="stage-index" aria-hidden="true"><span class="index-total">8</span><div class="index-ticks" id="index-ticks"></div><span class="index-question">?</span></div>
+
+      <section class="stack-scene" id="stack-scene" aria-label="블루레이 챕터 선택">
+        <p class="stack-caption">SELECT A CHAPTER <span>—</span> 01 / 08</p>
+        <div class="disc-stack" id="disc-stack"></div>
+        <p class="stack-hint">클릭하거나 ↑ ↓ 키로 탐색하세요</p>
+      </section>
+
+      <div class="reveal-scene" id="reveal-scene" aria-hidden="true"><button class="reveal-activate" id="reveal-activate" type="button"><span class="reveal-case"><span class="reveal-case-edge"></span><img id="reveal-image" src="" alt=""></span><span class="reveal-instruction">한 번 더 눌러 챕터 펼치기 <span aria-hidden="true">↗</span></span></button></div>
+
+      <section class="detail-scene" id="detail-scene" aria-labelledby="detail-title" aria-hidden="true">
+        <div class="detail-panel">
+          <div class="detail-toolbar">
+            <span class="detail-corner">HIBIKE! EUPHONIUM</span>
+            <span class="detail-toolbar-mark">BLU-RAY ARCHIVE <span aria-hidden="true">●</span></span>
+            <button class="panel-close" id="detail-close" type="button" aria-label="챕터 닫기">×</button>
+          </div>
+          <div class="detail-inner">
+            <div class="detail-copy">
+              <div class="detail-object"><img id="detail-cover" src="" alt=""></div>
+              <div class="detail-copy-head"><p class="detail-kicker" id="detail-kicker"></p><h1 id="detail-title"></h1><p class="detail-japanese" id="detail-japanese"></p></div>
+              <div class="detail-copy-body"><img class="detail-logo" id="detail-logo" src="" alt=""><a class="detail-summary" id="detail-summary" href="chapter.html"></a></div>
+              <div class="detail-actions"><button class="dark-button" id="read-button" type="button">더 자세히 보기 <span aria-hidden="true">↗</span></button><button class="quiet-link" id="gallery-button" type="button">이미지 갤러리 ↗</button></div>
+            </div>
+            <div class="detail-media">
+              <div class="detail-media-top"><span>CHAPTER SCREENING</span><span id="detail-media-index"></span></div>
+              <div class="detail-video" id="detail-video"></div>
+              <div class="detail-media-title"><span id="detail-media-kind"></span><h2 id="detail-media-title"></h2></div>
+              <div class="detail-media-foot"><span id="cover-caption" class="cover-caption"></span><a class="quiet-link" id="detail-video-link" href="#" target="_blank" rel="noopener noreferrer">영상 원본 보기 ↗</a></div>
+            </div>
+          </div>
+          <div class="detail-footer"><span id="detail-count"></span><span>OUR SOUND / OUR STORY</span></div>
+        </div>
+      </section>
+
+      <section class="reader-scene" id="reader-scene" aria-label="챕터 상세 내용" aria-hidden="true">
+        <div class="reader-panel">
+          <div class="reader-header"><span id="reader-eyebrow"></span><button class="reader-close" id="reader-close" type="button" aria-label="상세 내용 닫기">×</button></div>
+          <div class="reader-scroll" id="reader-scroll"></div>
+        </div>
+      </section>
+
+      <div class="scene-controls" aria-label="챕터 탐색"><button id="previous-button" type="button" aria-label="이전 챕터">↑</button><span class="control-line"></span><button id="next-button" type="button" aria-label="다음 챕터">↓</button></div>
+      <footer class="showcase-footer"><span>© FAN ARCHIVE · NON-OFFICIAL</span><span id="current-label">01 / 08</span><button id="overview-button" type="button">전체 목록 <span aria-hidden="true">↗</span></button></footer>
+      <p class="sr-only" id="status" aria-live="polite"></p>
+    </main>
+    <aside class="chapter-rail" aria-label="챕터 탭">
+      <div class="rail-head"><span>OPEN CHAPTERS <b>08</b></span><button id="rail-overview" type="button" aria-label="전체 챕터 보기">+</button></div>
+      <div class="chapter-tabs" id="chapter-tabs" role="tablist" aria-label="블루레이 챕터"></div>
+      <p class="rail-foot">響け！ユーフォニアム<br><span>SELECT A TAB TO OPEN</span></p>
+    </aside>
+  </div>
+  <noscript>이 쇼케이스를 보려면 JavaScript를 켜 주세요.</noscript>
+</body>
+</html>
