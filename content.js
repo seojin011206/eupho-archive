@@ -228,6 +228,11 @@ window.CHAPTER_CONTENT = {
 ![나카가와 나츠키](assets/characters/natsuki-tv-thumb.webp)
 [맹세의 피날레에서의 나츠키 이야기를 적어 주세요.]
 
+### 히사이시 카나데
+**유포니엄**
+![히사이시 카나데](assets/characters/kanade-thumb.webp)
+[맹세의 피날레에서의 카나데 이야기를 적어 주세요.]
+
 ### 코사카 레이나
 **트럼펫**
 ![코사카 레이나](assets/characters/reina-thumb.webp)
@@ -325,10 +330,25 @@ window.CHAPTER_CONTENT = {
 ![오마에 쿠미코](assets/characters/kumiko-thumb.webp)
 [3기에서의 쿠미코 이야기를 적어 주세요.]
 
+### 히사이시 카나데
+**유포니엄**
+![히사이시 카나데](assets/characters/kanade-thumb.webp)
+[3기에서의 카나데 이야기를 적어 주세요.]
+
+### 쿠로에 마유
+**유포니엄**
+![쿠로에 마유](assets/characters/mayu-thumb.webp)
+[3기에서의 마유 이야기를 적어 주세요.]
+
 ### 코사카 레이나
 **트럼펫**
 ![코사카 레이나](assets/characters/reina-thumb.webp)
 [3기에서의 레이나 이야기를 적어 주세요.]
+
+### 켄자키 리리카
+**오보에**
+![켄자키 리리카](assets/characters/rikka-tv-thumb.webp)
+[3기에서의 리리카 이야기를 적어 주세요.]
 
 ### 카토 하즈키
 **튜바**
@@ -339,6 +359,11 @@ window.CHAPTER_CONTENT = {
 **콘트라베이스**
 ![카와시마 사파이어](assets/characters/sapphire-thumb.webp)
 [3기에서의 사파이어 이야기를 적어 주세요.]
+
+### 츠키나가 모토무
+**콘트라베이스**
+![츠키나가 모토무](assets/characters/motomu-thumb.webp)
+[3기에서의 모토무 이야기를 적어 주세요.]
 
 ## 과제곡
 ### [곡 제목]
@@ -366,10 +391,25 @@ window.CHAPTER_CONTENT = {
 ![오마에 쿠미코](assets/characters/kumiko-thumb.webp)
 [최종악장 전편에서의 쿠미코 이야기를 적어 주세요.]
 
+### 히사이시 카나데
+**유포니엄**
+![히사이시 카나데](assets/characters/kanade-thumb.webp)
+[최종악장 전편에서의 카나데 이야기를 적어 주세요.]
+
+### 쿠로에 마유
+**유포니엄**
+![쿠로에 마유](assets/characters/mayu-thumb.webp)
+[최종악장 전편에서의 마유 이야기를 적어 주세요.]
+
 ### 코사카 레이나
 **트럼펫**
 ![코사카 레이나](assets/characters/reina-thumb.webp)
 [최종악장 전편에서의 레이나 이야기를 적어 주세요.]
+
+### 켄자키 리리카
+**오보에**
+![켄자키 리리카](assets/characters/rikka-tv-thumb.webp)
+[최종악장 전편에서의 리리카 이야기를 적어 주세요.]
 
 ### 카토 하즈키
 **튜바**
@@ -380,6 +420,11 @@ window.CHAPTER_CONTENT = {
 **콘트라베이스**
 ![카와시마 사파이어](assets/characters/sapphire-thumb.webp)
 [최종악장 전편에서의 사파이어 이야기를 적어 주세요.]
+
+### 츠키나가 모토무
+**콘트라베이스**
+![츠키나가 모토무](assets/characters/motomu-thumb.webp)
+[최종악장 전편에서의 모토무 이야기를 적어 주세요.]
 
 ## 과제곡
 ### [곡 제목]
@@ -407,10 +452,25 @@ window.CHAPTER_CONTENT = {
 ![오마에 쿠미코](assets/characters/kumiko-thumb.webp)
 [최종악장 후편에서의 쿠미코 이야기를 적어 주세요.]
 
+### 히사이시 카나데
+**유포니엄**
+![히사이시 카나데](assets/characters/kanade-thumb.webp)
+[최종악장 후편에서의 카나데 이야기를 적어 주세요.]
+
+### 쿠로에 마유
+**유포니엄**
+![쿠로에 마유](assets/characters/mayu-thumb.webp)
+[최종악장 후편에서의 마유 이야기를 적어 주세요.]
+
 ### 코사카 레이나
 **트럼펫**
 ![코사카 레이나](assets/characters/reina-thumb.webp)
 [최종악장 후편에서의 레이나 이야기를 적어 주세요.]
+
+### 켄자키 리리카
+**오보에**
+![켄자키 리리카](assets/characters/rikka-tv-thumb.webp)
+[최종악장 후편에서의 리리카 이야기를 적어 주세요.]
 
 ### 카토 하즈키
 **튜바**
@@ -421,6 +481,11 @@ window.CHAPTER_CONTENT = {
 **콘트라베이스**
 ![카와시마 사파이어](assets/characters/sapphire-thumb.webp)
 [최종악장 후편에서의 사파이어 이야기를 적어 주세요.]
+
+### 츠키나가 모토무
+**콘트라베이스**
+![츠키나가 모토무](assets/characters/motomu-thumb.webp)
+[최종악장 후편에서의 모토무 이야기를 적어 주세요.]
 
 ## 과제곡
 ### [곡 제목]
