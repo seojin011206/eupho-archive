@@ -160,3 +160,6 @@ body[data-mode="read"] .save-note{display:none}
 .article-grid{animation-delay:.08s}
 @keyframes page-in{from{opacity:0;transform:translateY(10px)}}
 @media (prefers-reduced-motion:reduce){@view-transition{navigation:none}.article-grid,.hero-copy{animation:none}}
+
+.reading-copy a{color:#1656a2;text-underline-offset:3px}
+.reading-copy blockquote{margin:0 0 1.25em;padding:2px 0 2px 18px;border-left:3px solid #1656a2;color:#444}

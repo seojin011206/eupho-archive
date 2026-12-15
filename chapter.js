@@ -32,7 +32,9 @@ if (!chapter) {
   }
 
   function inlineMarkdown(value) {
-    return escapeHtml(value).replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>");
+    return escapeHtml(value)
+      .replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>")
+      .replace(/\[([^\]]+)\]\((https?:\/\/[^)\s]+)\)/g, '<a href="$2" target="_blank" rel="noopener noreferrer">$1</a>');
   }
 
   const isDraft = line => /^\s*(\*\*)?\[.*\](\*\*)?\s*$/.test(line);
