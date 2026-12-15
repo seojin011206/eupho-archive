@@ -362,5 +362,9 @@ const openFromHash = rawHash.startsWith("open-");
 const startId = openFromHash ? rawHash.slice(5) : rawHash;
 const startIndex = chapters.findIndex(chapter => chapter.id === startId);
 if (requestedIndex >= 0) openChapter(requestedIndex, true);
-else if (startIndex >= 0) openChapter(startIndex, openFromHash);
-else startCycle();
+else if (openFromHash && startIndex >= 0) openChapter(startIndex, true);
+else {
+  // 처음 들어오면 항상 블루레이 책등 화면부터
+  if (location.hash) history.replaceState(null, "", location.pathname + location.search);
+  startCycle();
+}
