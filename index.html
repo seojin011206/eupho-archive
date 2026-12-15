@@ -28,7 +28,7 @@
       <section class="stack-scene" id="stack-scene" aria-label="블루레이 챕터 선택">
         <p class="stack-caption">SELECT A CHAPTER <span>—</span> 01 / 08</p>
         <div class="disc-stack" id="disc-stack"></div>
-        <p class="stack-hint">클릭하거나 ↑ ↓ 키로 탐색하세요</p>
+        
       </section>
 
       <div class="reveal-scene" id="reveal-scene" aria-hidden="true"><button class="reveal-activate" id="reveal-activate" type="button"><span class="reveal-case"><span class="reveal-case-edge"></span><img id="reveal-image" src="" alt=""></span><span class="reveal-instruction">한 번 더 눌러 챕터 펼치기 <span aria-hidden="true">↗</span></span></button></div>
@@ -64,6 +64,15 @@
           <div class="reader-scroll" id="reader-scroll"></div>
         </div>
       </section>
+
+      <div class="timeline" id="timeline">
+        <p class="timeline-label" id="time-label"><span id="time-year"></span><span id="time-text"></span></p>
+        <div class="timeline-track">
+          <span class="timeline-fill" id="time-fill"></span>
+          <span class="timeline-ticks" id="time-ticks" aria-hidden="true"></span>
+          <input type="range" id="time-range" min="0" max="7" step="1" value="0" aria-label="시간 순서대로 챕터 넘기기">
+        </div>
+      </div>
 
       <div class="scene-controls" aria-label="챕터 탐색"><button id="previous-button" type="button" aria-label="이전 챕터">↑</button><span class="control-line"></span><button id="next-button" type="button" aria-label="다음 챕터">↓</button></div>
       <footer class="showcase-footer"><span>© FAN ARCHIVE · NON-OFFICIAL</span><span id="current-label">01 / 08</span></footer>

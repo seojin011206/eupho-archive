@@ -77,8 +77,41 @@ function relativePosition(index) {
   return offset;
 }
 
+/* ---------- 시간: 쿠미코의 3년을 따라가는 눈금과 계절 ---------- */
+const TIME = {
+  "season-one":       { when: "1학년 · 봄 – 여름",   season: "spring" },
+  "season-two":       { when: "1학년 · 여름 – 졸업식", season: "autumn" },
+  "liz-bluebird":     { when: "2학년 · 봄 – 여름",   season: "summer" },
+  "finale-vow":       { when: "2학년 · 봄 – 가을",   season: "summer" },
+  "ensemble-contest": { when: "2학년 · 겨울",        season: "winter" },
+  "season-three":     { when: "3학년 · 봄 – 졸업",   season: "spring" },
+  "final-front":      { when: "3학년 · 봄 – 여름",   season: "summer" },
+  "final-back":       { when: "3학년 · 가을 – 졸업",  season: "autumn" }
+};
+const SEASON_TINT = { spring: "#3b2431", summer: "#12333a", autumn: "#3b2a16", winter: "#1c2a3f" };
+let lastTimeIndex = -1;
+
+function updateTimeline(index) {
+  const chapter = chapters[index];
+  const time = TIME[chapter.id] || {};
+  $("time-range").value = String(index);
+  $("time-fill").style.width = `${(index / (chapters.length - 1)) * 100}%`;
+  $("time-ticks").querySelectorAll("i").forEach((tick, i) => tick.classList.toggle("passed", i <= index));
+  stage.style.setProperty("--tint", SEASON_TINT[time.season] || SEASON_TINT.summer);
+  stage.dataset.season = time.season || "";
+  if (lastTimeIndex === index) return;
+  $("time-year").textContent = chapter.year;
+  $("time-text").textContent = time.when || "";
+  if (lastTimeIndex >= 0 && !reducedMotion && $("time-label").animate) {
+    const dir = index > lastTimeIndex ? 1 : -1;
+    $("time-label").animate([{ opacity: 0, transform: `translateX(${dir * 10}px)` }, { opacity: 1, transform: "none" }], { duration: 380, easing: "cubic-bezier(.22,1,.36,1)" });
+  }
+  lastTimeIndex = index;
+}
+
 function setActive(index) {
   active = (index + chapters.length) % chapters.length;
+  updateTimeline(active);
   stack.querySelectorAll(".disc").forEach((disc, discIndex) => {
     const offset = relativePosition(discIndex);
     const visible = offset >= -1 && offset <= 2;
@@ -363,6 +396,13 @@ function navigate(delta) {
 createStars();
 createSpines();
 createChapterTabs();
+$("time-ticks").innerHTML = chapters.map(() => "<i></i>").join("");
+$("time-range").addEventListener("input", event => {
+  if (stage.dataset.view !== "stack") return;
+  stopCycle();
+  setActive(Number(event.target.value));
+});
+$("time-range").addEventListener("keydown", event => event.stopPropagation());
 setActive(0);
 stack.addEventListener("click", event => {
   const disc = event.target.closest(".disc");
