@@ -125,7 +125,56 @@ if (!chapter) {
       ${p.body.some(l => l.trim()) ? renderMarkdown(p.body) : ""}</div></article>`).join("")}</div>`;
   }
 
+  const ICONS = {
+    spotify: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#1DB954"/><path d="M6.2 9.3c3.9-1.2 8.3-.8 11.6 1.2M6.9 12.4c3.2-.9 6.8-.6 9.6 1M7.5 15.3c2.6-.7 5.3-.5 7.6.8" fill="none" stroke="#000" stroke-width="1.7" stroke-linecap="round"/></svg>',
+    apple: '<svg viewBox="0 0 24 24" aria-hidden="true"><defs><linearGradient id="am" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FA5A6F"/><stop offset="1" stop-color="#F8283F"/></linearGradient></defs><rect width="24" height="24" rx="6" fill="url(#am)"/><path d="M15.8 5.6 10 6.8v7.9a2.3 2.3 0 1 0 1.3 2V9.4l4.5-.9v4.9a2.3 2.3 0 1 0 1.3 2V5.3z" fill="#fff"/></svg>',
+    ytm: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#FF0000"/><circle cx="12" cy="12" r="6.6" fill="none" stroke="#fff" stroke-width="1.4"/><path d="M10.3 9.2v5.6l4.6-2.8z" fill="#fff"/></svg>'
+  };
+
+  function renderPiece(piece, noteLines) {
+    const q = encodeURIComponent(piece.q || piece.title);
+    const links = [
+      ["spotify", "Spotify", `https://open.spotify.com/search/${q}`],
+      ["apple", "Apple Music", `https://music.apple.com/search?term=${q}`],
+      ["ytm", "YouTube Music", `https://music.youtube.com/search?q=${q}`]
+    ].map(([key, name, url]) => `<a class="stream-link" href="${url}" target="_blank" rel="noopener noreferrer" aria-label="${name}에서 듣기" title="${name}">${ICONS[key]}</a>`).join("");
+    const video = piece.yt ? `<button class="video-thumb" type="button" data-yt="${escapeHtml(piece.yt)}" aria-label="${escapeHtml(piece.title)} 영상 재생">
+        <img src="https://i.ytimg.com/vi/${escapeHtml(piece.yt)}/hqdefault.jpg" alt="" loading="lazy" onerror="this.remove()"><span class="video-play" aria-hidden="true">▶</span></button>
+      <p class="video-caption">${escapeHtml(piece.ytLabel || "")} · <a href="https://www.youtube.com/watch?v=${escapeHtml(piece.yt)}" target="_blank" rel="noopener noreferrer">YouTube에서 보기 ↗</a></p>` : "";
+    const note = noteLines && noteLines.some(l => l.trim()) ? `<div class="piece-note">${renderMarkdown(noteLines)}</div>` : "";
+    return `<div class="piece-card">
+      <div class="piece-head"><div><p class="piece-title">${escapeHtml(piece.title)}</p><p class="piece-sub">${escapeHtml(piece.sub || "")}</p><p class="piece-composer">${escapeHtml(piece.composer || "")}</p></div><div class="stream-links">${links}</div></div>
+      ${video}${note}</div>`;
+  }
+
   function showSections(sections) {
+    const music = (window.MUSIC || {})[chapter.id] || {};
+    for (const [name, id] of Object.entries(sectionIds)) {
+      if (name === "assigned" || name === "free") {
+        const piece = name === "assigned" ? music.set : music.free;
+        const part = $(id).closest(".music-part");
+        if (!piece) { part.hidden = true; continue; }
+        $(id).innerHTML = renderPiece(piece, sections[name]);
+        continue;
+      }
+      $(id).innerHTML = name === "characters" ? renderCast(sections[name]) : renderMarkdown(sections[name]);
+    }
+    if (!music.set && !music.free) {
+      $("music-section").hidden = true;
+      const tocLink = document.querySelector('a[href="#music-section"]');
+      if (tocLink) tocLink.hidden = true;
+    } else {
+      $("music-title").textContent = music.set && music.free ? "과제곡과 자유곡" : (music.set ? "과제곡" : "자유곡");
+      const tocText = document.querySelector('a[href="#music-section"] span:last-child');
+      if (tocText) tocText.textContent = $("music-title").textContent;
+    }
+    document.querySelectorAll(".video-thumb").forEach(btn => btn.addEventListener("click", () => {
+      const id = btn.dataset.yt;
+      btn.outerHTML = `<div class="video-frame"><iframe src="https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0&playsinline=1" title="YouTube 영상" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>`;
+    }));
+  }
+
+  function _unusedShowSections(sections) {
     for (const [name, id] of Object.entries(sectionIds)) $(id).innerHTML = name === "characters" ? renderCast(sections[name]) : renderMarkdown(sections[name]);
   }
 

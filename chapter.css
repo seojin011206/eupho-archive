@@ -129,3 +129,24 @@ body[data-mode="read"] .save-note{display:none}
 .cast-text p{font-size:13px;line-height:1.65;margin:0 0 .5em;color:#333}
 @media(max-width:760px){.cast-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .cast-photo:empty::after{content:"사진 준비 중";color:#b0b0ab;font-size:11px}
+
+/* 과제곡 · 자유곡 */
+.piece-card{max-width:720px}
+.piece-head{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;margin-bottom:14px}
+.piece-title{margin:0!important;font-size:24px;font-weight:800;line-height:1.35;letter-spacing:-.02em}
+.piece-sub{margin:2px 0 0!important;color:#666;font-size:14px}
+.piece-composer{margin:6px 0 0!important;color:#1656a2;font-size:13px;font-weight:700}
+.stream-links{display:flex;gap:8px;flex:none}
+.stream-link{display:block;width:36px;height:36px;border-radius:50%;transition:transform .2s,opacity .2s}
+.stream-link svg{width:100%;height:100%;display:block}
+.stream-link:hover{transform:translateY(-2px)}
+.video-thumb{position:relative;display:block;width:100%;aspect-ratio:16/9;padding:0;border:0;background:#111;overflow:hidden;cursor:pointer}
+.video-thumb img{width:100%;height:100%;object-fit:cover;opacity:.9;transition:opacity .2s}
+.video-thumb:hover img{opacity:1}
+.video-thumb .video-play{position:absolute;left:50%;top:50%;width:68px;height:48px;translate:-50% -50%;display:grid;place-items:center;border-radius:12px;background:#f00;color:#fff;font-size:20px;box-shadow:0 8px 24px #0007}
+.video-frame{aspect-ratio:16/9;background:#000}
+.video-frame iframe{width:100%;height:100%;border:0;display:block}
+.video-caption{margin:8px 0 0!important;color:#777;font-size:12px!important;line-height:1.5!important}
+.video-caption a{color:#555}
+.piece-note{margin-top:18px}
+@media(max-width:760px){.piece-head{flex-direction:column}.piece-title{font-size:21px}}
