@@ -116,15 +116,16 @@ body[data-mode="read"] .save-note{display:none}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 
-/* 등장인물 카드 */
+/* 등장인물 카드: 한 줄에 4명 */
 #characters-copy{max-width:none}
-.cast-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:14px}
-.cast-card{display:grid;grid-template-columns:96px minmax(0,1fr);gap:14px;align-items:start;padding:14px;border:1px solid #e1e1dc;background:#fafaf8}
-.cast-photo{height:128px;display:grid;place-items:center;overflow:hidden;background:#fff;border:1px solid #ececea}
-.cast-photo img{width:100%;height:100%;object-fit:cover;object-position:left top;transition:transform .3s}
-.cast-card:hover .cast-photo img{transform:scale(1.06)}
-.cast-text h3{margin:2px 0 2px!important;padding:0!important;border:0!important;font-size:17px!important}
-.cast-role{margin:0 0 8px!important;color:#1656a2;font-size:13px;font-weight:700}
-.cast-text p{font-size:15px;line-height:1.7;margin:0 0 .6em}
-@media(max-width:760px){.cast-card{grid-template-columns:84px minmax(0,1fr)}.cast-photo{height:112px}}
+.cast-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.cast-card{display:flex;flex-direction:column;border:1px solid #e1e1dc;background:#fafaf8}
+.cast-photo{aspect-ratio:3/4;display:grid;place-items:center;overflow:hidden;background:#fff;border-bottom:1px solid #ececea}
+.cast-photo img{width:100%;height:100%;object-fit:cover;object-position:center top;transition:transform .3s}
+.cast-card:hover .cast-photo img{transform:scale(1.05)}
+.cast-text{padding:10px 11px 12px}
+.cast-text h3{margin:0 0 1px!important;padding:0!important;border:0!important;font-size:15px!important;line-height:1.35!important}
+.cast-role{margin:0 0 6px!important;color:#1656a2;font-size:12px;font-weight:700}
+.cast-text p{font-size:13px;line-height:1.65;margin:0 0 .5em;color:#333}
+@media(max-width:760px){.cast-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .cast-photo:empty::after{content:"사진 준비 중";color:#b0b0ab;font-size:11px}
