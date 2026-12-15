@@ -323,3 +323,10 @@ img{display:block;max-width:100%}
 .video-play{position:absolute;left:50%;top:50%;width:68px;height:48px;translate:-50% -50%;display:grid;place-items:center;border-radius:12px;background:#f00;font-size:20px;box-shadow:0 8px 28px #0009;transition:transform .2s}
 .video-poster:hover .video-play{transform:scale(1.08)}
 .video-note{position:absolute;left:14px;bottom:10px;font-size:12px;opacity:.9}
+
+/* 로고 + 더 자세히 보기를 하나로 합친 칸 */
+.detail-read{display:flex;flex-direction:column;justify-content:space-between;gap:14px;color:#111;text-decoration:none;transition:background .2s,color .2s}
+.detail-read .detail-logo{margin:0}
+.detail-read-label{display:flex;justify-content:space-between;align-items:center;font-size:15px;font-weight:800;letter-spacing:-.01em}
+.detail-read:hover{background:#111;color:#fff}
+.detail-read:hover .detail-logo{filter:drop-shadow(0 0 1px #fff)}

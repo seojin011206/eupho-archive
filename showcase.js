@@ -118,10 +118,8 @@ function populateDetail(chapter, index) {
   $("detail-kicker").textContent = `${chapter.kind}  /  ${chapter.year}  /  CHAPTER ${pad(index + 1)}`;
   $("detail-title").textContent = chapter.koreanTitle;
   $("detail-japanese").textContent = chapter.japaneseTitle + (chapter.part ? ` · ${chapter.part}` : "");
-  $("detail-summary").textContent = `${chapter.articleName || chapter.koreanTitle}의 이야기와 감상`;
-  $("detail-summary").href = articleUrl(chapter);
-  $("detail-summary").setAttribute("aria-label", `${chapter.articleName || chapter.koreanTitle}의 이야기와 감상 글 페이지 열기`);
-  $("read-button").setAttribute("aria-label", `${chapter.articleName || chapter.koreanTitle}의 글 페이지 열기`);
+  $("detail-read").href = articleUrl(chapter);
+  $("detail-read").setAttribute("aria-label", `${chapter.articleName || chapter.koreanTitle}의 이야기와 감상 더 자세히 보기`);
   $("cover-caption").textContent = chapter.imageNote;
   $("detail-count").textContent = `${pad(index + 1)} / ${pad(chapters.length)}`;
   $("detail-media-index").textContent = `${pad(index + 1)} / ${pad(chapters.length)}`;
@@ -313,7 +311,6 @@ $("chapter-tabs").addEventListener("click", event => {
   else openChapter(index);
 });
 $("detail-close").addEventListener("click", closeDetail);
-$("read-button").addEventListener("click", () => { location.href = articleUrl(chapters[selected]); });
 $("gallery-button").addEventListener("click", () => openReader("gallery"));
 $("reader-close").addEventListener("click", closeReader);
 $("reader-scroll").addEventListener("click", event => {
